@@ -1,0 +1,673 @@
+/* --- Global Reset & Fonts --- */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Orbitron:wght@500;900&display=swap');
+
+:root {
+    --accent-color: #00ffff;    /* Bright Cyan */
+    --primary-color: #008b8b;   /* Dark Cyan */
+    --text-color: #f0f0f0;
+    --background-dark: #121212;
+    --card-dark: #1e1e1e;
+    --gap: 30px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--text-color);
+    background-color: var(--background-dark);
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* --- Classy Background (No Glow) --- */
+body:not(.login-body) {
+    background: 
+        radial-gradient(circle at 10% 20%, #003333 0%, #121212 100%),
+        var(--background-dark);
+}
+
+/* --- Typography & Global Elements --- */
+.logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2rem;
+    color: var(--accent-color);
+    letter-spacing: 2px;
+}
+
+a {
+    color: var(--accent-color);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+a:hover {
+    color: white;
+}
+
+h1, h2, h3 {
+    font-family: 'Orbitron', sans-serif;
+    margin-bottom: 0.5em;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    color: var(--accent-color);
+    text-align: center;
+    margin-bottom: 0.5em;
+    padding-top: 20px;
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.5); 
+}
+
+.section-subtitle {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 3em;
+    font-size: 1.1rem;
+}
+
+.section-divider {
+    border: 0;
+    height: 1px;
+    background-image: linear-gradient(to right, rgba(0, 0, 0, 0), var(--primary-color), rgba(0, 0, 0, 0));
+    margin: 4em 0;
+}
+
+/* --- Text Travel Effect (CSS-Only) --- */
+.text-travel-effect {
+    overflow: hidden; 
+    white-space: nowrap; 
+    animation: typing 3s steps(40, end), blink-caret 0.75s step-end infinite;
+    display: inline-block;
+    border-right: 3px solid var(--accent-color); 
+    color: white;
+}
+
+@keyframes typing {
+    from { width: 0 }
+    to { width: 100% }
+}
+
+@keyframes blink-caret {
+    from, to { border-color: transparent }
+    50% { border-color: var(--accent-color); }
+}
+
+/* --- CTA Button Style --- */
+.cta-button {
+    background: var(--accent-color);
+    color: var(--background-dark);
+    border: none;
+    padding: 0.75em 1.5em;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: transform 0.3s, background 0.3s;
+}
+
+.cta-button:hover {
+    background: var(--primary-color);
+    transform: translateY(-2px);
+}
+
+/* ================================================= */
+/* 1. Login Page Specific Styles (index.html)        */
+/* ================================================= */
+
+.login-body {
+    /* Perfect centering using grid */
+    display: grid; 
+    place-items: center;
+    min-height: 100vh;
+    background: #000; 
+}
+
+.login-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 1.5em;
+}
+
+.login-form-box {
+    background: var(--card-dark);
+    padding: 30px 40px;
+    border-radius: 15px;
+    max-width: 400px;
+    width: 90%; 
+    text-align: center;
+    border: 1px solid var(--primary-color);
+    /* 3D tilt effect */
+    transform: perspective(1000px) rotateY(3deg) rotateX(3deg);
+    transition: transform 0.5s, box-shadow 0.5s;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+.login-form-box:hover {
+    transform: perspective(1000px) rotateY(0deg) rotateX(0deg);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.7);
+}
+
+.login-form-box h2 {
+    color: var(--accent-color);
+    margin-bottom: 1.5em;
+    font-size: 1.8rem;
+}
+
+.input-group {
+    margin-bottom: 1.2em;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 0.5em;
+    font-weight: 700;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--primary-color);
+    background: #2b2b2b;
+    color: var(--text-color);
+    border-radius: 5px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 5px rgba(0, 255, 255, 0.2); 
+}
+
+/* ================================================= */
+/* 2. Global Navigation (All Pages)                  */
+/* ================================================= */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center; 
+    padding: 1rem 5%;
+    background: rgba(18, 18, 18, 0.95); 
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid var(--primary-color);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center; 
+    gap: 30px;
+}
+
+.nav-links a {
+    font-weight: 700;
+    padding: 5px 0;
+    position: relative;
+    color: var(--text-color);
+}
+
+.nav-links a:hover {
+    color: var(--accent-color);
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    display: block;
+    margin-top: 2px;
+    right: 0;
+    background: var(--accent-color);
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+    left: 0;
+    right: auto;
+}
+
+.logout-button {
+    background: #555; 
+    color: var(--text-color);
+    padding: 0.5em 1em;
+    border-radius: 5px;
+    font-weight: 700;
+    transition: background 0.3s;
+}
+
+.logout-button:hover {
+    background: var(--accent-color);
+    color: var(--background-dark);
+}
+
+/* ================================================= */
+/* 3. HOME PAGE SPECIFIC STYLES (home.html)          */
+/* ================================================= */
+
+.hero-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 150px 5% 100px; 
+    min-height: 70vh;
+}
+
+.hero-title {
+    font-size: 4.5rem; 
+    font-weight: 900;
+    margin-bottom: 0.25em;
+}
+
+.hero-subtitle {
+    font-size: 1.4rem;
+    max-width: 700px;
+    margin-bottom: 2.5rem;
+}
+
+.home-info {
+    padding: 80px 5%; 
+}
+
+.feature-grid {
+    display: flex;
+    justify-content: center;
+    gap: var(--gap);
+    flex-wrap: wrap; 
+    margin-top: 40px;
+}
+
+.feature-card {
+    background: var(--card-dark);
+    border: 1px solid var(--primary-color);
+    padding: 30px;
+    border-radius: 10px;
+    width: 300px;
+    transition: transform 0.3s;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+}
+
+.feature-card h3 {
+    color: var(--accent-color);
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+/* ================================================= */
+/* 4. Course Section Styles (courses.html)           */
+/* ================================================= */
+
+.courses-section {
+    padding: 60px 5%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+}
+
+.course-card {
+    background: var(--card-dark);
+    border: 1px solid var(--primary-color);
+    border-radius: 10px;
+    padding: 20px;
+    width: 320px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.4s, box-shadow 0.4s;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.5);
+}
+
+.course-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.8);
+}
+
+.course-label {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: var(--primary-color);
+    color: var(--background-dark);
+    padding: 5px 10px;
+    font-size: 0.75rem;
+    font-weight: 900;
+    clip-path: polygon(10% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.live-tag {
+    background: #ff4500;
+    color: white;
+    padding: 2px 5px;
+    border-radius: 3px;
+    margin-left: 5px;
+    font-size: 0.7em;
+}
+
+.course-preview {
+    background: rgba(255, 255, 255, 0.05);
+    height: 150px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Orbitron', sans-serif;
+    color: rgba(255, 255, 255, 0.2);
+    font-size: 1.5rem;
+    border-radius: 5px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 15px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-right: 5px;
+}
+
+.beginner { background: #4caf50; color: var(--background-dark); }
+.advanced { background: var(--accent-color); color: var(--background-dark); }
+
+.course-card h3 { color: white; }
+
+/* ================================================= */
+/* 5. About Us Styles (about.html)                   */
+/* ================================================= */
+
+.about-us-section {
+    padding: 50px 5%;
+    text-align: center;
+}
+
+/* NEW: Scroll Completion Bar Styles */
+#progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 5px;
+    background: var(--accent-color);
+    width: 0%;
+    z-index: 9999;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.7); 
+    transition: width 0.1s ease-out;
+}
+
+.bootcamp-journey {
+    padding: 40px 0;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.journey-step-container {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 900px;
+    padding: 20px 0;
+    position: relative;
+    margin-bottom: 50px;
+}
+
+.journey-step-container:nth-child(odd) {
+    flex-direction: row-reverse;
+}
+
+.journey-step-container:nth-child(even) .step-details {
+    text-align: right;
+}
+
+.step-details {
+    width: 40%;
+    padding: 20px;
+    background: var(--card-dark);
+    border-radius: 10px;
+    border: 1px solid var(--primary-color);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.step-details:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.5);
+}
+
+.step-details h3 {
+    color: var(--accent-color);
+    font-size: 1.2rem;
+    margin-bottom: 0.5em;
+}
+
+.step-icon {
+    width: 80px;
+    height: 80px;
+    background: var(--background-dark);
+    border: 3px solid var(--accent-color);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-color);
+    z-index: 5;
+    transition: transform 0.3s;
+}
+
+/* --- Scroll Controlled Timeline Completion Bar --- */
+.timeline-line {
+    position: absolute;
+    width: 3px;
+    height: 100%;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+    border-radius: 10px;
+    z-index: -1;
+}
+
+/* Progress that fills ONLY when user scrolls */
+.timeline-line::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 0%;
+    background: linear-gradient(to bottom, var(--accent-color), var(--primary-color));
+    border-radius: 10px;
+    box-shadow: 0 0 10px var(--accent-color), 0 0 20px var(--primary-color);
+    transition: height 0.1s ease-out;
+    animation-timeline: scroll-fill;   /* link to scroll progress */
+    animation-name: fillTimeline;      /* run fill animation */
+    animation-fill-mode: both;         /* stay at current progress */
+    animation-duration: 1s;            /* required, not time-based */
+}
+
+/* This defines how scroll controls progress */
+@scroll-timeline scroll-fill {
+    source: auto;          /* use body scroll */
+    orientation: block;    /* vertical */
+}
+
+/* Height increases with scroll progress */
+@keyframes fillTimeline {
+    from { height: 0%; }
+    to { height: 100%; }
+}
+
+
+
+.placement-grid {
+    margin-top: 50px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+}
+
+.placement-card {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    width: 150px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    color: black;
+    transition: transform 0.3s;
+}
+
+.placement-card img.logo-web {
+    max-width: 90%;
+    height: auto;
+    margin-bottom: 10px;
+    /* Filter to make placeholder logos stand out on white background */
+    filter: grayscale(100%) brightness(0); 
+}
+
+/* ================================================= */
+/* 6. Contact Us Styles (contact.html)               */
+/* ================================================= */
+
+.contact-us-section {
+    padding: 60px 5%;
+    text-align: center;
+}
+
+.contact-form-container {
+    display: flex;
+    justify-content: center;
+}
+
+.contact-form {
+    background: var(--card-dark);
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 600px;
+    width: 100%;
+    text-align: left;
+    border: 1px solid var(--primary-color);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+.email-note {
+    font-size: 0.85rem;
+    color: #888;
+    margin-top: 20px;
+}
+
+/* ================================================= */
+/* 7. Responsiveness (All Pages)                     */
+/* ================================================= */
+
+@media (max-width: 992px) {
+    .hero-title {
+        font-size: 3.5rem;
+    }
+    .hero-section {
+        padding: 100px 3% 70px;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Global */
+    .section-title { font-size: 2rem; }
+    .content-wrapper { padding: 10px 3%; } 
+
+    /* Navbar Fixed for Mobile */
+    .navbar { 
+        flex-direction: column; 
+        gap: 0; 
+        padding: 1rem 5%;
+    }
+    .logo {
+        margin-bottom: 10px;
+    }
+    .nav-links { 
+        width: 100%;
+        justify-content: space-around; 
+        gap: 10px; 
+        margin-bottom: 10px;
+    }
+    .nav-links a { font-size: 0.9rem; }
+    .logout-button {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    /* Login Page Fixed for Mobile */
+    .login-form-box {
+        width: 90%;
+        transform: none; 
+    }
+    
+    /* Home Page Specifics */
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    .hero-subtitle {
+        font-size: 1.1rem;
+        margin-bottom: 2rem;
+    }
+    .feature-grid {
+        gap: 20px;
+    }
+    .feature-card {
+        width: 100%;
+        max-width: 400px;
+    }
+
+    /* About Us (Travel Effect) adjustments */
+    .journey-step-container {
+        flex-direction: column !important; 
+        align-items: center;
+        margin-bottom: 30px;
+    }
+    .timeline-line { left: 50%; } 
+    .step-details {
+        width: 90%; 
+        text-align: left !important;
+        margin-top: 15px;
+    }
+    .journey-step-container:nth-child(even) .step-details {
+        text-align: left !important;
+    }
+    .step-icon { margin-top: 20px; }
+
+    /* Placement Grid */
+    .placement-grid {
+        gap: 15px;
+    }
+    .placement-card {
+        width: 45%; 
+        max-width: 150px;
+    }
+}

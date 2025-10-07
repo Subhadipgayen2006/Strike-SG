@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STRIKE - Contact Us</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <h1 class="logo">STRIKE</h1>
+        <ul class="nav-links">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="courses.html">Courses</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+        <a href="index.html" class="logout-button">Logout</a>
+    </nav>
+
+    <main class="content-wrapper">
+        <section class="contact-us-section">
+            <h2 class="section-title" data-aos="fade-up">GET IN TOUCH</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">
+                Have a question about a course or need technical assistance? Fill out the form below.
+            </p>
+
+            <div class="contact-form-container" data-aos="fade-up" data-aos-delay="200">
+                
+                <form class="contact-form" action="mailto:subhadipgayen89@gmail.com" method="POST" enctype="text/plain">
+                    
+                    <div class="input-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" name="Name" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="email">Your Email</label>
+                        <input type="email" id="email" name="Email" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" name="Subject" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="Message" rows="5" required></textarea>
+                    </div>
+
+                    <button type="submit" class="cta-button">SEND MESSAGE</button>
+                    
+                    <p class="email-note">
+                        Note: Clicking 'Send Message' will open your default email application to send the message to **subhadipgayen89@gmail.com**.
+                    </p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 STRIKE. All rights reserved.</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+    </script>
+</body>
+</html>
